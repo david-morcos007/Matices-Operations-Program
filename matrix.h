@@ -17,15 +17,16 @@ public:
             Mat[x].resize(v[x].size());
         }
 
-        //toComolex a required function from the Complex class
+        //toComplex a required function from the Complex class
         for (std::size_t i = 0; i < v.size(); i++) {
             for (std::size_t j = 0; j < v[i].size(); j++) {
                 Mat[i][j] = Complex::toComplex(v[i][j]);
             }
         }
     }
-    Matrix(vector<vector<Complex>> v) {
-    Mat = v;
+
+    Matrix(std::vector<std::vector<Complex>> v) {
+        Mat = v;
     }
 
     int getRows() {
@@ -46,33 +47,39 @@ public:
 
     //code for Mat A + Mat B
     Matrix addMatrix(Matrix);
+
     //code for Mat A - Mat B
     Matrix subtractMatrix(Matrix);
+
     //code for Mat A * Mat B
     Matrix multiplyMatrix(Matrix);
+
     //code for transpose operation
     Matrix transpose()
-{
-    int rows = getRows();
-    int cols = getColumns();
-
-    vector<vector<Complex>> result(
-        cols, vector<Complex>(rows)
-    );
-
-    for (int i = 0; i < rows; i++)
     {
-        for (int j = 0; j < cols; j++)
+        int rows = getRows();
+        int cols = getColumns();
+
+        std::vector<std::vector<Complex>> result(
+            cols, std::vector<Complex>(rows)
+        );
+
+        for (int i = 0; i < rows; i++)
         {
-            result[j][i] = Mat[i][j];
+            for (int j = 0; j < cols; j++)
+            {
+                result[j][i] = Mat[i][j];
+            }
         }
+
+        return Matrix(result);
     }
 
-    return Matrix(result);
-}
     Complex determinant();
+
     //code for inverse
     Matrix inverse();
+
     // code for division
     Matrix division(Matrix);
 };
